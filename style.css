@@ -1,0 +1,346 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #050816;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Animated Background */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(0,255,255,0.15), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(0,100,255,0.15), transparent 30%),
+        radial-gradient(circle at 50% 50%, rgba(128,0,255,0.12), transparent 40%);
+    animation: moveBg 10s infinite alternate;
+    z-index: -2;
+}
+
+@keyframes moveBg {
+    from {
+        transform: translate(0,0);
+    }
+    to {
+        transform: translate(-40px,-30px);
+    }
+}
+
+/* Header */
+
+header {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+header h1 {
+    font-size: 55px;
+    color: #00eaff;
+    text-shadow: 0 0 10px #00eaff,
+                 0 0 20px #00eaff,
+                 0 0 40px #00eaff;
+}
+
+header p {
+    margin-top: 15px;
+    font-size: 20px;
+    color: #bbbbbb;
+}
+
+/* Main */
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Search */
+
+#searchInput {
+    width: 100%;
+    padding: 16px;
+    border-radius: 50px;
+    border: 2px solid #00eaff;
+    background: rgba(255,255,255,0.05);
+    color: white;
+    font-size: 18px;
+    outline: none;
+    margin-bottom: 40px;
+    backdrop-filter: blur(10px);
+    transition: .3s;
+}
+
+#searchInput::placeholder {
+    color: #888;
+}
+
+#searchInput :focus {
+    box-shadow: 0 0 20px #00eaff;
+}
+
+/* Course Grid */
+
+.courses {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 25px;
+}
+
+/* Cards */
+
+.course-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(0,234,255,.3);
+    border-radius: 20px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    backdrop-filter: blur(15px);
+    transition: .4s;
+    position: relative;
+    overflow: hidden;
+}
+
+.course-card::before {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(0,234,255,.2),
+        transparent
+    );
+    transform: rotate(45deg);
+    transition: .6s;
+}
+
+.course-card:hover::before {
+    top: 100%;
+    left: 100%;
+}
+
+.course-card:hover {
+    transform: translateY(-12px) scale(1.04);
+    box-shadow:
+        0 0 20px #00eaff,
+        0 0 40px rgba(0,234,255,.5);
+    border-color: #00eaff;
+}
+
+.course-card {
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 40px;
+    color: gray;
+}
+
+.course-list{
+    display:none;
+    margin:15px 0 30px;
+    padding:20px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(0,234,255,.3);
+}
+
+.sub-course{
+    padding:15px;
+    margin:10px 0;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+    background:rgba(255,255,255,.04);
+}
+
+.sub-course:hover{
+    background:#00eaff;
+    color:black;
+}
+
+.video-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.video-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(0,234,255,0.3);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+    width: 250px;
+}
+
+.video-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px #00eaff;
+}
+
+.video-card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.video-card h3 {
+    font-size: 18px;
+    margin: 10px;
+}
+
+.video-card p {
+    margin: 6px 10px;
+    font-size: 14px;
+    color: #bbb;
+}
+
+.video-card a {
+    display: block;
+    margin: 10px;
+    padding: 10px;
+    text-align: center;
+    background: #00eaff;
+    color: black;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.video-card a:hover{
+
+    background:white;
+
+}
+
+.roadmap-item {
+    padding: 15px;
+    margin: 10px auto;
+    width: 250px;
+    text-align: center;
+    border-radius: 10px;
+    background: #111;
+}
+
+.roadmap-arrow {
+    text-align: center;
+    font-size: 25px;
+}
+
+.project-card {
+    padding: 12px;
+    margin: 8px;
+    border-radius: 8px;
+}
+
+/* AI Development Premium Section */
+
+.ai-card {
+    width: 80%;
+    margin: 20px auto;
+    padding: 25px;
+    text-align: center;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 25px;
+}
+
+.ai-card span {
+    display: block;
+    font-weight: bold;
+}
+
+.ai-card small {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.ai-phase {
+    width: 300px;
+    margin: 15px auto;
+    padding: 15px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.roadmap-item {
+    padding: 15px;
+    margin: 10px auto;
+    width: 250px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.roadmap-arrow {
+    text-align: center;
+    font-size: 25px;
+}
+
+.ai-course-card {
+    padding: 20px;
+    margin: 20px auto;
+    width: 80%;
+    text-align: center;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 22px;
+    font-weight: bold;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 215, 0, 0.25),
+        #ffd700,
+        rgba(255, 180, 0, 0.15)
+    );
+
+    border: 1px solid rgba(255, 215, 0, 0.8);
+
+    color: black;
+
+    box-shadow:
+        0 0 15px rgba(255, 215, 0, 0.7),
+        0 0 40px rgba(255, 215, 0, 0.4),
+        inset 0 0 25px rgba(255, 215, 0, 0.25);
+
+    backdrop-filter: blur(10px);
+
+    transition: 0.3s ease;
+}
+
+
+.ai-course-card:hover {
+
+    transform: translateY(-5px);
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 215, 0, 0.9),
+        rgba(255, 215, 0, 0.9)
+    );
+
+    box-shadow:
+        0 0 25px rgba(255, 215, 0, 0.9),
+        0 0 60px rgba(255, 215, 0, 0.6),
+        inset 0 0 35px rgba(255, 215, 0, 0.35);
+}
