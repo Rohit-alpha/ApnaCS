@@ -358,3 +358,44 @@ footer {
 .video-card a {
     margin-top: auto;
 }
+
+
+
+
+
+/* Tablets */
+@media (max-width: 768px) {
+    main {
+        width: 95%;
+    }
+
+    .video-container {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .video-card {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .ai-course-card,
+    .course-card {
+        width: 100%;
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 36px;
+    }
+
+    header p {
+        font-size: 16px;
+    }
+
+    .course-list {
+        padding: 12px;
+    }
+}
